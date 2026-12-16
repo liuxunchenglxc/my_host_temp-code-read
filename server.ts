@@ -1137,21 +1137,7 @@ export async function handleRequest(request: Request): Promise<Response> {
 if (import.meta.main) {
   Deno.serve({ hostname: "127.0.0.1", port: PORT }, handleRequest);
   console.log(`[code-server] Listening on http://127.0.0.1:${PORT}${BASE_PATH}/`);
-    if (activeRequests >= MAX_CONCURRENT_REQUESTS) {
-      return errorResponse(503, "Server is busy. Retry the request shortly.");
-    }
-    activeRequests++;
-    try {
-      return await handleRequest(request);
-    } catch (error) {
-      if (error instanceof HttpError) return errorResponse(error.status, error.message);
-      console.error("[code-server] Request failed:", error);
-      return errorResponse(500, "Internal server error.");
-    } finally {
-      activeRequests--;
-    }
-  console.log(`[code-server] Listening on http://127.0.0.1:${PORT}${BASE_PATH}/`);
-console.log(`[code-server] Project root: ${rootRealPath}`);
+  console.log(`[code-server] Project root: ${rootRealPath}`);
   console.log(`[code-server] Project mapping: ${configuredProjects ? "CODE_PROJECTS" : "directory names"}`);
   console.log("[code-server] Admin UI: /code/");
   console.log("[code-server] Temporary read tokens are held in memory and cleared on restart.");
