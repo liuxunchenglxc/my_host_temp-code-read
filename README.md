@@ -1,10 +1,6 @@
 # Deno 原生项目代码读取服务
 
-一个单文件、只读的项目源码共享服务，不依赖 npm、第三方模块或数据库。服务监听 `127.0.0.1:8500`，通过 Caddy 对外提供：
-
-```text
-https://hc.lxc.nya.je:24687/code/
-```
+一个单文件、只读的项目源码共享服务，不依赖 npm、第三方模块或数据库。服务监听 `127.0.0.1:8500`，通过 Caddy 对外提供。
 
 访问 `/code/` 会打开简易管理前端；在前端输入管理员 Token，可以查看项目、创建临时只读分享、复制链接和撤销授权。打开带临时 Token 的浏览器链接，则会显示文件浏览器，可以查看文件清单和源码。
 
@@ -55,22 +51,6 @@ export CODE_PROJECTS='{"map-api":"map-project","pics-api":"pics-grid-tool","chat
 openssl rand -hex 32
 ```
 
-启动示例：
-
-```bash
-export CODE_TOKEN='替换为64位十六进制字符串'
-export CODE_ROOT='/srv/projects'
-export CODE_PROJECTS='{"map-api":"map-project","pics-api":"pics-grid-tool","chat":"encrypted-chat"}'
-export PORT='8500'
-export PUBLIC_BASE_URL='https://hc.lxc.nya.je:24687/code'
-
-deno run \
-  --allow-net=127.0.0.1:8500 \
-  --allow-read=/srv/projects \
-  --allow-env=CODE_TOKEN,CODE_ROOT,CODE_PROJECTS,PORT,PUBLIC_BASE_URL \
-  server.ts
-```
-
 如果要采用默认的“目录名即 API 名称”模式，删除 `CODE_PROJECTS` 环境变量及 `--allow-env` 中的 `CODE_PROJECTS` 即可。
 
 服务只监听 `127.0.0.1:8500`，由 Caddy 反向代理对外提供 HTTPS。Deno 的文件读取权限仅授予 `CODE_ROOT`。
@@ -94,11 +74,7 @@ handle /code/* {
 
 ## 4. 前端使用
 
-打开：
-
-```text
-https://hc.lxc.nya.je:24687/code/
-```
+打开
 
 输入 `CODE_TOKEN` 后点击“连接”。前端会读取项目映射并列出可分享项目。选择一个或多个项目，设定有效期和备注，然后点击“生成只读分享链接”。
 
