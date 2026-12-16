@@ -304,6 +304,7 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder("utf-8", { fatal: true });
 
 const adminToken = Deno.env.get("CODE_TOKEN") ?? "";
+const configuredPublicBase = Deno.env.get("PUBLIC_BASE_URL");
 if (encoder.encode(adminToken).byteLength < 32) {
   throw new Error("CODE_TOKEN must be set and contain at least 32 UTF-8 bytes.");
 }
@@ -659,7 +660,6 @@ async function createTemporaryToken(request: Request, url: URL): Promise<Respons
   const id = randomToken().slice(0, 16);
   temporaryTokens.set(key, { id, projects, createdAt, expiresAt, label });
 
-  const configuredPublicBase = Deno.env.get("PUBLIC_BASE_URL");
   const publicBase = (configuredPublicBase || `${url.origin}${BASE_PATH}`).replace(/\/+$/, "");
   try {
     const parsedBase = new URL(publicBase);
@@ -833,8 +833,6 @@ function escapeHtml(value: string): string {
 
 function readerApiDocsResponse(project: string, Token: string): Response {
   const safeProject = escapeHtml(project);
-  const configuredPublicBase = Deno.env.get("PUBLIC_BASE_URL");
-
   const html = `<!doctype html>
 <html lang="en">
 <head>
